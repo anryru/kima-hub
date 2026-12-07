@@ -29,6 +29,7 @@ Open **Vibe** in the sidebar. Your library appears as a 3D space where songs tha
 - **Song Path** starts a path from this song. Then click the song the path should end on.
 - The search box at the top finds songs and artists by name. Song Path and Blend can also pick songs from a description of the sound; a description matches on sound only, because a sentence has no feel or genre.
 - The mood buttons list the moods in your library, largest first. Pick one to light up its songs.
+- The sky behind the map is a photograph, and shooting stars cross it now and then. The **sparkles** button in the map's toolbar, between the labels and the recentre, switches to the plain gradient Kima shipped with; Kima remembers which one you chose.
 
 ### Song Path
 

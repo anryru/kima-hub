@@ -17,6 +17,7 @@ import { createStarMaterial, emphasisScale, setStarFocus, STAR_MIN_PX, STAR_SIZE
 import { buildTrackField, easeEmphasis, FIELD_RADIUS, toWorld, type TrackField } from "./trackField";
 import { buildQueueChart, CHART_RINGED, createChartMaterial, tickChart, type ChartUniforms } from "./queueChart";
 import { buildSkyField } from "./skyField";
+import { SpaceSkybox } from "./SpaceSkybox";
 import { computeMoodAnchors } from "./moodAnchors";
 import { ScreenPicker } from "./screenPick";
 import { releaseSharedGeometry } from "./releaseSharedGeometry";
@@ -65,6 +66,12 @@ const DOUBLE_CLICK_WINDOW_MS = DOUBLE_CLICK_MS + 20;
 // 95% of the stars fit the screen across and up, whatever its shape.
 const HOME_DIRECTION = new THREE.Vector3(0, 0.42, 1).normalize();
 const HOME_SHARE = 0.95;
+// The sky is turned so the home view lands where its nebula crosses from orange into blue:
+// the whole point of the photographic backdrop is the colour, and from the unturned sky the
+// home view fell in a blue-only region. Measured by sampling the six faces for the fraction
+// of each colour inside the home cone; 355/60 gives 36% orange against 34% blue.
+const SKY_YAW_DEG = 355;
+const SKY_PITCH_DEG = 60;
 
 /** Distance from the cloud's centre at which the home view fits it on a screen of this shape. */
 function homeDistance(field: TrackField, fovDegrees: number, aspect: number): number {
@@ -532,7 +539,9 @@ function Scene(props: VibeMapSceneProps & { apiRef: MutableRefObject<SceneApi | 
 
     return (
         <>
+            <SpaceSkybox yawDeg={SKY_YAW_DEG} pitchDeg={SKY_PITCH_DEG} />
             <points geometry={sky} material={skyStars.material} renderOrder={0} />
+
             {queueChart && <points geometry={queueChart.geometry} material={chartInk.material} renderOrder={2} />}
 
             <points geometry={field.geometry} material={trackStars.material} renderOrder={3} />

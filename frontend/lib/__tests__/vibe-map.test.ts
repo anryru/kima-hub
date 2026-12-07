@@ -4,6 +4,7 @@ import { buildLibraryIndex, searchLibrary } from "@/features/vibe/librarySearch"
 import { computeMoodAnchors } from "@/features/vibe/map/moodAnchors";
 import { buildTrackField, FIELD_RADIUS } from "@/features/vibe/map/trackField";
 import { ScreenPicker } from "@/features/vibe/map/screenPick";
+import { skyboxFaceUrls } from "@/features/vibe/map/skyboxFaces";
 import { isMood, MOOD_KEYS, moodLabel } from "@/features/vibe/mapUtils";
 import type { MapTrack } from "@/features/vibe/types";
 
@@ -137,6 +138,19 @@ describe("ScreenPicker", () => {
         camera.position.set(40, 0, 150);
         camera.lookAt(40, 0, 0);
         expect(picker.pick(camera, 600, 600, 300, 300, 10)).toBeNull();
+    });
+});
+
+describe("the space sky", () => {
+    it("reads the six cube faces in the order a CubeTexture expects", () => {
+        expect(skyboxFaceUrls("/skybox/nebula")).toEqual([
+            "/skybox/nebula/px.jpg",
+            "/skybox/nebula/nx.jpg",
+            "/skybox/nebula/py.jpg",
+            "/skybox/nebula/ny.jpg",
+            "/skybox/nebula/pz.jpg",
+            "/skybox/nebula/nz.jpg",
+        ]);
     });
 });
 

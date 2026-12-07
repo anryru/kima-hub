@@ -5,6 +5,12 @@ All notable changes to Kima will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **The vibe map has a real sky.** A photographic backdrop sits behind the stars, and shooting stars cross it now and then. A new button in the map's toolbar, between the labels and the recentre, switches back to the plain gradient; the choice is remembered.
+
 ## [1.13.0] - 2026-11-20
 
 > [!IMPORTANT]
