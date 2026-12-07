@@ -18,6 +18,7 @@ import { buildTrackField, easeEmphasis, FIELD_RADIUS, toWorld, type TrackField }
 import { buildQueueChart, CHART_RINGED, createChartMaterial, tickChart, type ChartUniforms } from "./queueChart";
 import { buildSkyField } from "./skyField";
 import { SpaceSkybox } from "./SpaceSkybox";
+import { Comets } from "./Comets";
 import { computeMoodAnchors } from "./moodAnchors";
 import { ScreenPicker } from "./screenPick";
 import { releaseSharedGeometry } from "./releaseSharedGeometry";
@@ -541,6 +542,9 @@ function Scene(props: VibeMapSceneProps & { apiRef: MutableRefObject<SceneApi | 
         <>
             <SpaceSkybox yawDeg={SKY_YAW_DEG} pitchDeg={SKY_PITCH_DEG} />
             <points geometry={sky} material={skyStars.material} renderOrder={0} />
+            {/* Shooting stars belong to the photographic sky: without it they would be
+                streaks of light in front of a flat gradient. */}
+            <Comets enabled={!reduced} />
 
             {queueChart && <points geometry={queueChart.geometry} material={chartInk.material} renderOrder={2} />}
 
