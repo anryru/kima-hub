@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
-import { LocateFixed, Tag, X, type LucideIcon } from "lucide-react";
+import { LocateFixed, Sparkles, Tag, X, type LucideIcon } from "lucide-react";
 import { useVibeMap } from "@/features/vibe/useVibeMap";
 import { VibeToolbar } from "@/features/vibe/VibeToolbar";
 import { VibeSongPath } from "@/features/vibe/VibeSongPath";
@@ -124,6 +124,18 @@ export default function VibePage() {
     const toggleLabels = useCallback(() => {
         setShowLabels((prev) => {
             try { localStorage.setItem("kima_vibe_labels", String(!prev)); } catch { /* storage unavailable */ }
+            return !prev;
+        });
+    }, []);
+
+    // The photographic sky is what this fork added, but the plain gradient is the map's own
+    // backdrop and stays one click away. On unless it was turned off before.
+    const [showSpaceSky, setShowSpaceSky] = useState(() => {
+        try { return localStorage.getItem("kima_vibe_space_sky") !== "false"; } catch { return true; }
+    });
+    const toggleSpaceSky = useCallback(() => {
+        setShowSpaceSky((prev) => {
+            try { localStorage.setItem("kima_vibe_space_sky", String(!prev)); } catch { /* storage unavailable */ }
             return !prev;
         });
     }, []);
@@ -403,6 +415,7 @@ export default function VibePage() {
                     queueTrackIds={queueTrackIds}
                     activeOperation={activeOperation}
                     showLabels={showLabels}
+                    spaceSky={showSpaceSky}
                     focusMood={moodFocus}
                     picking={!!driftSourceId}
                     resetSignal={resetSignal}
@@ -451,6 +464,15 @@ export default function VibePage() {
                     title={showLabels ? "hide labels" : "show labels"}
                     aria-label={showLabels ? "Hide labels" : "Show labels"}
                     className={showLabels ? "text-white" : "text-white/45"}
+                />
+                <MapIconButton
+                    icon={Sparkles}
+                    compact={compact}
+                    onClick={toggleSpaceSky}
+                    aria-pressed={showSpaceSky}
+                    title={showSpaceSky ? "plain background" : "space background"}
+                    aria-label={showSpaceSky ? "Use the plain background" : "Use the space background"}
+                    className={showSpaceSky ? "text-white" : "text-white/45"}
                 />
                 <MapIconButton
                     icon={LocateFixed}

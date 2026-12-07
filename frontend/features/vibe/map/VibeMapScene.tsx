@@ -33,6 +33,8 @@ export interface VibeMapSceneProps {
     queueTrackIds: string[];
     activeOperation: VibeOperation | null;
     showLabels: boolean;
+    /** The photographic space sky, or the plain gradient the map shipped with. */
+    spaceSky: boolean;
     /** A mood being previewed from the legend: its stars take on its colour. */
     focusMood: string | null;
     /** True while the next click on a star picks a destination. */
@@ -252,7 +254,7 @@ function QueueRings({ stars, avoid }: { stars: Array<{ order: number; star: Ring
 function Scene(props: VibeMapSceneProps & { apiRef: MutableRefObject<SceneApi | null>; hoverId: string | null }) {
     const {
         tracks, trackMap, highlightedIds, selectedTrackId, playingTrackId, queueTrackIds, activeOperation,
-        showLabels, focusMood, resetSignal, flyTo, coveredRight, apiRef, hoverId,
+        showLabels, spaceSky, focusMood, resetSignal, flyTo, coveredRight, apiRef, hoverId,
     } = props;
     const reduced = useReducedMotion();
     const { camera, size } = useThree();
@@ -540,11 +542,11 @@ function Scene(props: VibeMapSceneProps & { apiRef: MutableRefObject<SceneApi | 
 
     return (
         <>
-            <SpaceSkybox yawDeg={SKY_YAW_DEG} pitchDeg={SKY_PITCH_DEG} />
+            {spaceSky && <SpaceSkybox yawDeg={SKY_YAW_DEG} pitchDeg={SKY_PITCH_DEG} />}
             <points geometry={sky} material={skyStars.material} renderOrder={0} />
             {/* Shooting stars belong to the photographic sky: without it they would be
                 streaks of light in front of a flat gradient. */}
-            <Comets enabled={!reduced} />
+            {spaceSky && <Comets enabled={!reduced} />}
 
             {queueChart && <points geometry={queueChart.geometry} material={chartInk.material} renderOrder={2} />}
 
